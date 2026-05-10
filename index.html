@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pedido: Desayuno Especial Sorpresa ☕</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --gold: #C9963A;
+    --gold-light: #F0DEB4;
+    --gold-pale: #FAF3E0;
+    --brown: #5C3D1E;
+    --brown-light: #8B6340;
+    --text: #2C1A0E;
+    --text-muted: #9B7E65;
+    --border: #E8D9C4;
+    --border-focus: #C9963A;
+    --section-bg: rgba(201,150,58,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201,150,58,0.12) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9963A' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .page-wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .header-ornament {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+    display: block;
+    filter: drop-shadow(0 2px 8px rgba(201,150,58,0.3));
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    font-weight: 400;
+    color: var(--brown);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    letter-spacing: 0.01em;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .header-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+  .section:nth-child(5) { animation-delay: 0.4s; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--brown);
+    white-space: nowrap;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  .section-body {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  /* FIELDS */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+
+  .field-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--brown);
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .req {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .field-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  input[type=text],
+  input[type=date],
+  input[type=url],
+  textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+
+  input[type=text]:focus,
+  input[type=date]:focus,
+  input[type=url]:focus,
+  textarea:focus {
+    border-color: var(--border-focus);
+    background: var(--warm-white);
+    box-shadow: 0 0 0 3px rgba(201,150,58,0.12);
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: var(--text-muted);
+    font-weight: 300;
+    opacity: 0.7;
+  }
+
+  textarea { resize: none; height: 88px; line-height: 1.6; }
+
+  /* RADIO OPTIONS */
+  .radio-group { display: flex; flex-direction: column; gap: 8px; }
+
+  .radio-opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: var(--cream);
+  }
+
+  .radio-opt:hover { border-color: var(--gold-light); background: var(--gold-pale); }
+
+  .radio-opt input[type=radio] { display: none; }
+
+  .radio-circle {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.2s;
+  }
+
+  .radio-circle::after {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    transform: scale(0);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .radio-opt input[type=radio]:checked ~ .radio-circle {
+    border-color: var(--gold);
+  }
+  .radio-opt input[type=radio]:checked ~ .radio-circle::after {
+    opacity: 1; transform: scale(1);
+  }
+  .radio-opt:has(input:checked) {
+    border-color: var(--gold);
+    background: var(--gold-pale);
+  }
+
+  .radio-text {
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  /* SUBMIT */
+  .submit-area { margin-top: 2.5rem; text-align: center; }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 40px;
+    background: var(--brown);
+    color: var(--gold-light);
+    border: none;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+    box-shadow: 0 4px 20px rgba(92,61,30,0.25);
+  }
+
+  .submit-btn:hover {
+    background: var(--gold);
+    color: var(--brown);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(201,150,58,0.35);
+  }
+
+  .submit-btn:active { transform: translateY(0); }
+
+  .submit-note {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* CONFIRMATION */
+  .confirmation {
+    display: none;
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--warm-white);
+    border: 1px solid var(--gold-light);
+    border-radius: 20px;
+    margin-top: 2rem;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .confirmation .conf-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+  .confirmation h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--brown);
+    margin-bottom: 0.75rem;
+  }
+
+  .confirmation p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 400px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 520px) {
+    .field-row { grid-template-columns: 1fr; }
+    .page-wrapper { padding: 2rem 1rem 4rem; }
+    .section-body { padding: 1.25rem; }
+    .header h1 { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <div class="header">
+    <span class="header-ornament">☕🥐</span>
+    <h1>Pedido: <em>Desayuno Especial</em> Sorpresa</h1>
+    <p class="header-desc">Estimada clienta, para asegurar que la sorpresa sea perfecta, elegante y profesional, por favor completa cuidadosamente los siguientes datos. Esto nos ayudará a preparar una experiencia especial e inolvidable.</p>
+  </div>
+
+  <form id="pedido-form" novalidate>
+
+    <!-- SECCIÓN 1 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <span class="section-title">Información de contacto</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label class="field-label"><span class="req"></span> Nombre completo de quien contrata</label>
+          <input type="text" name="nombre_contratante" placeholder="Tu nombre completo" required />
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="req"></span> Teléfono de contacto (WhatsApp)</label>
+          <input type="text" name="telefono" placeholder="+52 55 0000 0000" required />
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <span class="section-title">Datos del destinatario</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label class="field-label"><span class="req"></span> Nombre completo del festejado</label>
+          <input type="text" name="nombre_festejado" placeholder="Nombre completo" required />
+        </div>
+        <div class="field">
+          <label class="field-label">Apodo o nombre de confianza</label>
+          <span class="field-hint">¿Cómo le gustaría que nos dirijamos a él al entregar la sorpresa?</span>
+          <input type="text" name="apodo" placeholder="Apodo o nombre" />
+        </div>
+        <div class="field">
+          <label class="field-label">¿Tiene alguna alergia o restricción alimenticia?</label>
+          <span class="field-hint">Ejemplo: nueces, lácteos, gluten, etc.</span>
+          <textarea name="alergias" placeholder="Escribe aquí si tiene alguna restricción..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 3 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <span class="section-title">Logística de entrega</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label"><span class="req"></span> Fecha exacta de entrega</label>
+            <input type="date" name="fecha_entrega" required />
+          </div>
+          <div class="field">
+            <label class="field-label"><span class="req"></span> Horario deseado</label>
+            <span class="field-hint">Rango de 30 min. Ej: 8:00 – 8:30 AM</span>
+            <input type="text" name="horario" placeholder="8:00 AM – 8:30 AM" required />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="req"></span> Enlace de ubicación (Google Maps)</label>
+          <input type="text" name="ubicacion" placeholder="https://maps.google.com/..." required />
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 4 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <span class="section-title">Personalización del momento</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label class="field-label">Mensaje para la tarjeta</label>
+          <span class="field-hint">Texto que irá impreso dentro de la sorpresa.</span>
+          <textarea name="mensaje_tarjeta" placeholder="Escribe aquí el mensaje que deseas en la tarjeta..."></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label">Guion de entrega</label>
+          <span class="field-hint">¿Qué palabras exactas debemos decir al momento de entregar el desayuno?</span>
+          <textarea name="guion" placeholder="Escribe aquí el guion que deseas que usemos..."></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label">Detalle especial</label>
+          <span class="field-hint">Selecciona el complemento deseado para la entrega.</span>
+          <div class="radio-group">
+            <label class="radio-opt">
+              <input type="radio" name="detalle" value="Globo minimalista" />
+              <span class="radio-circle"></span>
+              <span class="radio-text">🎈 Globo minimalista</span>
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="detalle" value="Periódico del día" />
+              <span class="radio-circle"></span>
+              <span class="radio-text">📰 Periódico del día</span>
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="detalle" value="Tarjeta elegante minimalista" />
+              <span class="radio-circle"></span>
+              <span class="radio-text">💌 Tarjeta elegante minimalista</span>
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="detalle" value="Sin detalle adicional" />
+              <span class="radio-circle"></span>
+              <span class="radio-text">Sin detalle adicional</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-area">
+      <button type="submit" class="submit-btn">
+        <span>✨</span> Enviar pedido
+      </button>
+      <p class="submit-note">Los campos con <span style="color:var(--gold); font-weight:500;">•</span> son obligatorios</p>
+    </div>
+
+  </form>
+
+  <!-- CONFIRMACIÓN -->
+  <div class="confirmation" id="confirmacion">
+    <div class="conf-icon">✨</div>
+    <h2>¡Pedido recibido!</h2>
+    <p>Gracias por confiar en nosotros para crear un momento especial. Nos encargaremos de cada detalle para que esta sorpresa sea inolvidable.</p>
+  </div>
+
+</div>
+
+<script>
+  document.getElementById('pedido-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const required = this.querySelectorAll('[required]');
+    let valid = true;
+    let firstInvalid = null;
+
+    required.forEach(el => {
+      el.style.borderColor = '';
+      el.style.boxShadow = '';
+      if (!el.value.trim()) {
+        el.style.borderColor = '#C0392B';
+        el.style.boxShadow = '0 0 0 3px rgba(192,57,43,0.12)';
+        if (!firstInvalid) firstInvalid = el;
+        valid = false;
+      }
+    });
+
+    if (!valid) {
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const get = name => {
+      const el = this.querySelector(`[name="${name}"]`);
+      return el ? el.value.trim() : '';
+    };
+
+    const detalle = this.querySelector('[name="detalle"]:checked');
+    const detalleVal = detalle ? detalle.value : 'No seleccionó';
+
+    const mensaje =
+`☕🥐 *NUEVO PEDIDO — Desayuno Especial Sorpresa*
+
+*── CONTACTO ──*
+👤 Quien contrata: ${get('nombre_contratante')}
+📱 WhatsApp: ${get('telefono')}
+
+*── DESTINATARIO ──*
+🎂 Festejado: ${get('nombre_festejado')}
+💬 Apodo: ${get('apodo') || 'No indicó'}
+⚠️ Alergias: ${get('alergias') || 'Ninguna'}
+
+*── ENTREGA ──*
+📅 Fecha: ${get('fecha_entrega')}
+🕐 Horario: ${get('horario')}
+📍 Ubicación: ${get('ubicacion')}
+
+*── PERSONALIZACIÓN ──*
+💌 Mensaje tarjeta: ${get('mensaje_tarjeta') || 'No indicó'}
+🗣️ Guion entrega: ${get('guion') || 'No indicó'}
+🎁 Detalle especial: ${detalleVal}`;
+
+    const numero = '525545634174';
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+
+    this.style.opacity = '0';
+    this.style.transform = 'translateY(-10px)';
+    this.style.transition = 'opacity 0.4s, transform 0.4s';
+
+    setTimeout(() => {
+      this.style.display = 'none';
+      const conf = document.getElementById('confirmacion');
+      conf.style.display = 'block';
+      conf.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.open(url, '_blank');
+    }, 400);
+  });
+
+  document.querySelectorAll('[required]').forEach(el => {
+    el.addEventListener('input', function() {
+      if (this.value.trim()) {
+        this.style.borderColor = '';
+        this.style.boxShadow = '';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
